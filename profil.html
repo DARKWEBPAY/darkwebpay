@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#3563f0;
+color:white;
+}
+
+.topbar{
+background:#2f5cff;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+}
+
+.container{
+padding:20px;
+text-align:center;
+}
+
+.avatar{
+width:80px;
+height:80px;
+border-radius:50%;
+background:white;
+margin:auto;
+margin-bottom:15px;
+}
+
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:20px;
+margin-top:15px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#2f5cff;
+color:white;
+cursor:pointer;
+}
+
+/* MOBILE */
+@media (max-width:600px){
+
+.topbar{
+font-size:18px;
+padding:15px;
+}
+
+.container{
+padding:15px;
+}
+
+.avatar{
+width:70px;
+height:70px;
+}
+
+.card{
+padding:15px;
+}
+
+button{
+width:100%;
+font-size:16px;
+padding:12px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">👤 Profil</div>
+
+<div class="container">
+
+<div class="avatar"></div>
+
+<h3 id="name"></h3>
+<p id="email"></p>
+
+<div class="card">
+<p>Paramètres du compte</p>
+
+<button onclick="modifierProfil()">Modifier profil</button>
+<button onclick="changerPassword()">Changer mot de passe</button>
+</div>
+
+<button style="background:red; width:100%;" onclick="deconnexion()">Déconnexion</button>
+
+</div>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("username");
+document.getElementById("email").innerText = localStorage.getItem("email");
+
+/* ===== ACTIONS ===== */
+
+function modifierProfil(){
+let newName = prompt("Modifier votre nom :", localStorage.getItem("username"));
+if(newName){
+localStorage.setItem("username", newName);
+document.getElementById("name").innerText = newName;
+alert("Nom mis à jour !");
+}
+}
+
+function changerPassword(){
+let oldPass = prompt("Ancien mot de passe :");
+let savedPass = localStorage.getItem("password");
+
+if(oldPass === savedPass){
+let newPass = prompt("Nouveau mot de passe :");
+if(newPass){
+localStorage.setItem("password", newPass);
+alert("Mot de passe changé !");
+}
+}else{
+alert("Ancien mot de passe incorrect !");
+}
+}
+
+function deconnexion(){
+localStorage.clear();
+window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
